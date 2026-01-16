@@ -1,8 +1,15 @@
 import React, { useState, useEffect } from 'react';
 
-// --- ICONOS SVG NATIVOS (Sin dependencias externas) ---
-// Estos componentes reemplazan a librerías externas para evitar errores de instalación.
+// --- IMPORTACIÓN DE IMÁGENES LOCALES ---
+// Al importarlas así, Vite se encarga de procesarlas y ponerlas en la carpeta final de Vercel.
+import heroImg from './assets/macrame1.jpg';
+import course1Img from './assets/macrame2.jpg';
+import membershipImg from './assets/macrame3.jpg';
+import bio1Img from './assets/macrame4.jpg';
+import course2Img from './assets/macrame6.jpg';
+import bio2Img from './assets/macrame7.jpg';
 
+// --- ICONOS SVG NATIVOS ---
 const MenuIcon = ({ size = 24, className = "" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
 );
@@ -55,17 +62,14 @@ const App = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Función para formatear links de Drive
-  const getImageUrl = (id) => `https://drive.google.com/uc?export=view&id=${id}`;
-
-  // Mapeo de imágenes compartidas (Fotos reales de Andrea)
+  // Mapeo de imágenes usando las variables importadas
   const images = {
-    hero: getImageUrl('113UpxjTWG62Zevfdgl6IHr8Ax0x0CLr_'),
-    course1: getImageUrl('1mcK4X8RKl_oDwg8_hN4ctY8lCxP7-N3z'),
-    membership: getImageUrl('1MhgnWlgDDDKG0kwQnZFUpWOC9D74b_We'),
-    bio1: getImageUrl('1RvwuP0dVd9XUvz7WDod1okny4XqDP6oA'),
-    bio2: getImageUrl('1ikCmMNHJRjh9iIXKVoS-7_gWYrrDUYNv'),
-    course2: getImageUrl('1YgzxNBrmXIeBGqyg6ixys6LaeGuQjRNj')
+    hero: heroImg,
+    course1: course1Img,
+    membership: membershipImg,
+    bio1: bio1Img,
+    bio2: bio2Img,
+    course2: course2Img
   };
 
   const colors = {
@@ -145,10 +149,9 @@ const App = () => {
               <div className="absolute inset-0 bg-[#D4A373]/10 rounded-[4rem] rotate-3 -z-10 scale-105"></div>
               <figure className="aspect-[4/5] rounded-[4rem] overflow-hidden shadow-2xl relative group border-4 md:border-8 border-white">
                 <img 
-                  src= "src\assets\macrame1.jpg"
+                  src={images.hero} 
                   alt="Andrea de Macramé Creativa" 
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
-                  onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1544413647-ad342f068936?q=80&w=800'; }}
                 />
                 <figcaption className="absolute bottom-6 left-6 right-6">
                   <div className="bg-white/95 backdrop-blur-md p-5 rounded-3xl shadow-xl border border-stone-100">
@@ -168,10 +171,10 @@ const App = () => {
             <div className="order-2 md:order-1 relative">
               <div className="grid grid-cols-2 gap-4">
                 <figure className="relative">
-                  <img src="src/assets/macrame4.jpg" className="rounded-3xl shadow-lg w-full aspect-[3/4] object-cover" alt="Andrea en su taller creativo" />
+                  <img src={images.bio1} className="rounded-3xl shadow-lg w-full aspect-[3/4] object-cover" alt="Andrea en su taller creativo" />
                 </figure>
                 <figure className="relative mt-12">
-                  <img src="src/assets/macrame7.jpg" className="rounded-3xl shadow-lg w-full aspect-[3/4] object-cover" alt="Detalle técnico de macramé" />
+                  <img src={images.bio2} className="rounded-3xl shadow-lg w-full aspect-[3/4] object-cover" alt="Detalle técnico de macramé" />
                 </figure>
               </div>
             </div>
@@ -218,7 +221,7 @@ const App = () => {
               </article>
               <figure className="lg:w-1/2 w-full aspect-video lg:aspect-auto self-stretch relative overflow-hidden">
                 <img 
-                  src="src/assets/macrame3.jpg" 
+                  src={images.membership} 
                   className="w-full h-full object-cover opacity-80 hover:scale-110 transition-transform duration-1000" 
                   alt="Membresía Macramé Creativa"
                 />
@@ -247,12 +250,12 @@ const App = () => {
                 { 
                   title: "Iniciación al Macramé", 
                   desc: "Aprendé los nudos básicos y creá tus primeros tapices desde cero.",
-                  img: "src/assets/macrame2.jpg"
+                  img: images.course1 
                 },
                 { 
                   title: "Lámparas y Texturas", 
                   desc: "Especialización en estructuras y patrones avanzados para iluminación.",
-                  img: "src/assets/macrame6.jpg"
+                  img: images.course2 
                 },
               ].map((course, i) => (
                 <article key={i} className="group text-left">
